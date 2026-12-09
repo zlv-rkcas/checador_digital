@@ -51,6 +51,7 @@ class VentanaPrincipal(QMainWindow):
             ("♙   Personal", 2),
             ("◷   Horarios", 3),
             ("▤   Asistencias", 4),
+            ("▧   Reportes", 5),
         ]
         for texto, indice in opciones:
             boton = QPushButton(texto)
@@ -61,7 +62,8 @@ class VentanaPrincipal(QMainWindow):
             self.botones_menu.append(boton)
 
         menu.addStretch()
-        pie = QLabel("PROYECTO FRONTEND\\nInterfaz PyQt6")
+        pie = QLabel("PROYECTO FRONTEND\
+Interfaz PyQt6")
         pie.setObjectName("muted")
         menu.addWidget(pie)
 
@@ -97,6 +99,7 @@ class VentanaPrincipal(QMainWindow):
         self.paginas.addWidget(self.admin)
         self.paginas.addWidget(self.admin)  # La pestaña de horarios se abre dentro del panel.
         self.paginas.addWidget(self.admin)  # La pestaña de asistencias se abre dentro del panel.
+        self.paginas.addWidget(self.admin)  # Los reportes se abren dentro del panel.
 
         principal.addWidget(lateral)
         principal.addWidget(zona, 1)
@@ -159,30 +162,30 @@ class VentanaPrincipal(QMainWindow):
         return numero
 
     def mostrar_pagina(self, indice):
-        nombres = ["Resumen", "Checador", "Personal", "Horarios", "Asistencias"]
-        if indice in (2, 3, 4):
+        nombres = ["Resumen", "Checador", "Personal", "Horarios", "Asistencias", "Reportes"]
+        if indice in (2, 3, 4, 5):
             self.paginas.setCurrentIndex(2)
-            if indice == 2:
-                self.admin.pestanas.setCurrentIndex(0)
-            elif indice == 3:
-                self.admin.pestanas.setCurrentIndex(1)
-            else:
-                self.admin.pestanas.setCurrentIndex(2)
+            self.admin.pestanas.setCurrentIndex(indice - 2)
         else:
             self.paginas.setCurrentIndex(indice)
-
         self.ruta.setText(f"Panel  /  {nombres[indice]}")
         for i, boton in enumerate(self.botones_menu):
             boton.setObjectName("navActive" if i == indice else "nav")
             boton.style().unpolish(boton)
             boton.style().polish(boton)
-
         self.actualizar_estadisticas()
 
     def actualizar_estadisticas(self):
-        self.valor_personal.setText(str(len(self.admin.docentes)))
-        self.valor_horarios.setText(str(len(self.admin.horarios)))
-        self.valor_asistencias.setText(str(len(self.admin.asistencias)))
+        try:
+            from backend.rol4_service import listar_personal, listar_horarios, listar_asistencias
+            from datetime import date
+            self.valor_personal.setText(str(len(listar_personal())))
+            self.valor_horarios.setText(str(len(listar_horarios())))
+            self.valor_asistencias.setText(str(len(listar_asistencias(date.today(), date.today()))))
+        except Exception:
+            self.valor_personal.setText("—")
+            self.valor_horarios.setText("—")
+            self.valor_asistencias.setText("—")
 
 
 if __name__ == "__main__":

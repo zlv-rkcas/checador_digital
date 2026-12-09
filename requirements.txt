@@ -1,1 +1,1 @@
-PyQt6>=6.6
+PyQt6>=6.6\nmysql-connector-python>=8.0\npyzk>=0.9\nopenpyxl>=3.1\nreportlab>=4.0\n
