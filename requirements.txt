@@ -7,3 +7,7 @@ face-recognition-models==0.3.0
 click
 Pillow
 face-recognition==1.3.0
+# Integracion ZKTeco por red (ROL 2)
+pyzk==0.9
+mysql-connector-python>=9.0,<10.0
+python-dotenv>=1.0,<2.0

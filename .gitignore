@@ -1,0 +1,13 @@
+# Entornos y archivos locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Configuracion y secretos locales
+.env
+*/.env
+
+# Respaldos locales de checadas; no subir datos personales al repositorio
+hardware/exports/*.json
+!hardware/exports/.gitkeep
