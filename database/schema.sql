@@ -28,4 +28,20 @@ CREATE TABLE asistencias (
     hora TIME NOT NULL,
     movimiento ENUM('Entrada', 'Salida') NOT NULL,
     FOREIGN KEY (id_personal) REFERENCES personal(id_personal) ON DELETE CASCADE
+
+    -- 4. Tabla de dispositivos biométricos
+CREATE TABLE IF NOT EXISTS dispositivos (
+    id_dispositivo INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(100),
+    numero_serie VARCHAR(100),
+    direccion_ip VARCHAR(45),
+    puerto INT DEFAULT 4370,
+    ubicacion VARCHAR(150),
+    estado ENUM('Conectado', 'Desconectado') 
+        DEFAULT 'Desconectado',
+    ultima_sincronizacion DATETIME NULL
+);
+
 );
