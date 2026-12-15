@@ -92,7 +92,7 @@ Interfaz PyQt6")
         self.pagina_resumen = self.crear_resumen()
         self.checador = Checador()
         self.admin = PanelAdmin()
-        self.checador.asistencia_registrada.connect(self.admin.agregar_asistencia)
+        self.checador.asistencia_registrada.connect(lambda *args: self.admin.cargar_asistencias())
 
         self.paginas.addWidget(self.pagina_resumen)
         self.paginas.addWidget(self.checador)

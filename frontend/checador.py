@@ -1,7 +1,9 @@
+from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout, QFrame
 
 class Checador(QWidget):
     """Pantalla informativa: el registro biométrico se realiza en el equipo físico."""
+    asistencia_registrada = pyqtSignal(dict)
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("pagina")
